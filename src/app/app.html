@@ -1,0 +1,29 @@
+<div class="app-container">
+  <h1>Dynamic Form Generator with Multi-tab State Management</h1>
+  
+  <div class="tab-container">
+    <button
+      mat-raised-button
+      [color]="activeTab() === 'A' ? 'primary' : ''"
+      (click)="switchTab('A')"
+    >
+      Form A
+    </button>
+    <button
+      mat-raised-button
+      [color]="activeTab() === 'B' ? 'primary' : ''"
+      (click)="switchTab('B')"
+    >
+      Form B
+    </button>
+  </div>
+
+  <div class="form-container">
+    <app-dynamic-form
+      [schema]="currentSchema()"
+      [initialValues]="getInitialValues()"
+      (submitted)="onFormSubmit($event)"
+      (valueChanges)="onValueChange($event)"
+    ></app-dynamic-form>
+  </div>
+</div>
